@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: scour-mcp
+    runtime: node
+    plan: starter
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: AUTH_MODE
+        value: oauth
+      - key: TRUST_PROXY_HOPS
+        value: "1"
+      # Set this to the service's own https URL after the first deploy.
+      # OAuth metadata, redirect handling and the resource identifier all
+      # derive from it, so a wrong value breaks the connector flow.
+      - key: PUBLIC_URL
+        sync: false
